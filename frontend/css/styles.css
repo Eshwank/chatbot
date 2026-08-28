@@ -1,0 +1,156 @@
+/* macOS Messages (iMessage) Exact UI Replica Stylesheet */
+
+:root {
+  --mac-bg: #000000;
+  --mac-sidebar: #17171c;
+  --mac-main: #000000;
+  --mac-border: #26262b;
+  --mac-bubble-gray: #262629;
+  --mac-bubble-blue: #0a84ff;
+  --mac-text-primary: #ffffff;
+  --mac-text-secondary: #8e8e93;
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--mac-bg);
+  color: var(--mac-text-primary);
+  font-family: var(--font-system);
+  letter-spacing: -0.011em;
+  overflow: hidden;
+}
+
+/* Sidebar List Item States */
+.tool-item {
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+.tool-item.active {
+  background-color: #2c2c35;
+}
+.tool-item:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Window Control (Traffic Lights) */
+.traffic-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.light-close { background-color: #ff5f56; border: 0.5px solid #e0443e; }
+.light-minimize { background-color: #ffbd2e; border: 0.5px solid #dfa123; }
+.light-maximize { background-color: #27c93f; border: 0.5px solid #1aab29; }
+
+/* Custom iMessage-like Bubble Curves */
+.bubble-user {
+  background-color: var(--mac-bubble-blue);
+  color: #ffffff;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.bubble-bot {
+  background-color: var(--mac-bubble-gray);
+  color: var(--mac-text-primary);
+  border-radius: 18px 18px 18px 4px;
+  border: 0.5px solid rgba(255, 255, 255, 0.04);
+}
+
+/* macOS Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Animation */
+@keyframes windowFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.99) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.window-animate {
+  animation: windowFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pulse Animation for MCP tool indicators */
+.pulse-green {
+  box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.5);
+  animation: pulse-green-anim 2s infinite;
+}
+@keyframes pulse-green-anim {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 5px rgba(48, 209, 88, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0);
+  }
+}
+
+/* Typing / Loading dots */
+.dot-flashing {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background-color: var(--mac-text-secondary);
+  color: var(--mac-text-secondary);
+  animation: dot-flashing 1s infinite linear alternate;
+  animation-delay: 0.5s;
+}
+.dot-flashing::before, .dot-flashing::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+}
+.dot-flashing::before {
+  left: -8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background-color: var(--mac-text-secondary);
+  color: var(--mac-text-secondary);
+  animation: dot-flashing 1s infinite linear alternate;
+  animation-delay: 0s;
+}
+.dot-flashing::after {
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background-color: var(--mac-text-secondary);
+  color: var(--mac-text-secondary);
+  animation: dot-flashing 1s infinite linear alternate;
+  animation-delay: 1s;
+}
+
+@keyframes dot-flashing {
+  0% {
+    background-color: var(--mac-text-primary);
+  }
+  50%, 100% {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
